@@ -343,9 +343,10 @@ Library summaries</a></li>
 </p>
 
 <p>
-  It is an error if <var>size</var> is not a positive integer. An
-  implementation may signal an error if integers of that size are not
-  supported by the implementation.
+  The variable <var>size</var> is interpreted as the size of an integer
+  in octets (8 bit units).  It is an error if <var>size</var> is not a
+  positive integer. An implementation may signal an error if integers
+  of that size are not supported by the implementation.
 </p>
 
 <p>
@@ -377,8 +378,8 @@ Library summaries</a></li>
   etc. are only exported if the implementation supports exact integer objects
   in the appropriate range. The library <code>(srfi 281 int)</code> is only exported
   if the implementation supports exact integer objects of arbitrary size.
-  The <code>(srfi 281 binary16)</code>, <code>(srfi 281 binary32)</code>,
-   and <code>(srfi 281 binary64)</code> libraries
+  The <code>(srfi 281 ieee-binary16)</code>, <code>(srfi 281 ieee-binary32)</code>,
+   and <code>(srfi 281 ieee-binary64)</code> libraries
   are only exported if the implementation supports inexact real numbers.
   The <code>(srfi 281 unicode)</code> is only exported if the implementation
   supports all of the Unicode scalar values as characters.
@@ -404,7 +405,7 @@ Library summaries</a></li>
 <p>
   The library <code>(srfi 281 base)</code> exports
   the <span class="report-name">R<sup>7</sup>RS</span> procedures
-  <code>bytevector?</code>, <code>bytevector</code>, <code>bytevector-length</code>, and
+  <code>bytevector?</code>, <code>bytevector-length</code>, and
   <code>bytevector-copy</code>.
 </p>
 
@@ -463,7 +464,7 @@ Library summaries</a></li>
 </div>
 
 <p>
-  Return a newly allocated bytevector made up of the arguments.
+  Return a bytevector made up of the arguments.
 </p>
 
 <div class="feature">
@@ -491,7 +492,7 @@ Library summaries</a></li>
 
 <p>
   Fills the elements of <var>bytevector</var> between <var>start</var>
-  to <var>end</var> with the appropriate byte value of <var>b8</var>.
+  and <var>end</var> with the appropriate byte value of <var>b8</var>.
 </p>
 
 <pre
@@ -502,13 +503,6 @@ Library summaries</a></li>
 
 <h3 id="endianness-library"><a href="#endianness-library"></a> Endianness library</h3>
 
-<p>
-  The <code>endianness</code> macro is useful to check at expand-time that a given
-  endianness is allowed for a given implementation. If the user does not want to
-  rely on the existence of this library, then the user can replace
-  <code>(endianness ⟨symbol⟩)</code> with <code>(quote ⟨symbol⟩)</code>, and have
-  any errors get caught at runtime.
-</p>
 
 <div class="feature">
 <span class="category">(srfi 281 endianness)<br>syntax</span>
@@ -528,7 +522,17 @@ this form is expanded.
 <p>
   <span class="boxed-tag">Note</span>:
 Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
-</p></div>
+</p>
+</div>
+<div class="boxed">
+<p><span class="boxed-tag">Rationale</span>:
+  The <code>endianness</code> macro is useful to check at expand-time that a given
+  endianness is allowed for a given implementation. If the user does not want to
+  rely on the existence of this library, then the user can replace
+  <code>(endianness ⟨symbol⟩)</code> with <code>(quote ⟨symbol⟩)</code>, and have
+  any errors get caught at runtime.
+</p>
+</div>
 
 <h3 id="u8-library"><a href="#u8-library"></a> Unsigned 8-bit integer libraries</h3>
 
@@ -549,11 +553,11 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
    and <var>end</var> are not in [0, 255].</p>
 
 <p>
-  Copies the bytes of <var>list</var> between <var>start</var> to <var>end</var>
-  to a newly allocated bytevector.
+  Returns a bytevector made up of
+  the bytes of <var>list</var> between <var>start</var> and <var>end</var>.
 </p>
 <pre><code class="example-code"
->(bytevector->u8-list #u8(1 2 3 #xFE #xFF 4 5 6) 3 5)</code> ⇒ <code>(#xFE #xFF)</code></pre>
+>(u8-list->bytevector '(1 2 3 #xFE #xFF . 4) 3 5)</code> ⇒ <code>#u8(#xFE #xFF)</code></pre>
 
 <div class="feature">
 <span class="category">(srfi 281 u8)<br>procedure</span>
@@ -563,11 +567,11 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 </div>
 
 <p>
-  Copies the bytes of <var>bytevector</var> between <var>start</var> to <var>end</var>
-  to a newly allocated list.
+  Returns a list made up of
+  the bytes of <var>bytevector</var> between <var>start</var> and <var>end</var>.
 </p>
 <pre><code class="example-code"
->(u8-list->bytevector '(1 2 3 #xFE #xFF . 4) 3 5)</code> ⇒ <code>#u8(#xFE #xFF)</code></pre>
+>(bytevector->u8-list #u8(1 2 3 #xFE #xFF 4 5 6) 3 5)</code> ⇒ <code>(#xFE #xFF)</code></pre>
 
 <h3 id="s8-library"><a href="#s8-library"></a> Signed 8-bit integer libraries</h3>
 
@@ -714,7 +718,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 </p>
 
 <p>
-  Return a newly allocated list of the unsigned/signed integers
+  Return a list of the unsigned/signed integers
   of size <var>size</var> encoded with <var>endianness</var> from
   <var>bytevector</var> between <var>start</var> and <var>end</var>.
 </p>
@@ -734,7 +738,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 </p>
 
 <p>
-  Return a newly allocated bytevector comprising the elements
+  Return a bytevector comprising the elements
   of <var>list</var> between <var>start</var> and <var>end</var>
   encoded with endianness <var>endianness</var> with size
   <var>size</var>.
@@ -755,7 +759,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 </p>
 
 <p>
-  Return a newly allocated bytevector comprising the elements
+  Return a bytevector comprising the elements
   of <var>list</var> between <var>start</var> and <var>end</var>
   encoded with endianness <var>endianness</var> with size
   <var>size</var>.
@@ -959,8 +963,8 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 </p>
 
 <div class="feature">
-<span class="category">(srfi 281 binary⟨n⟩)<br>procedure</span>
-<code class="signature">(<a id="bytevector-binaryn-ref" href="#bytevector-binaryn-ref">bytevector-binary⟨n⟩-ref</a>
+<span class="category">(srfi 281 ieee-binary⟨n⟩)<br>procedure</span>
+<code class="signature">(<a id="bytevector-ieee-binaryn-ref" href="#bytevector-ieee-binaryn-ref">bytevector-ieee-binary⟨n⟩-ref</a>
                          <var>bytevector</var>
                          <var>k</var>
                          <var>endianness</var>)</code><br>
@@ -978,8 +982,8 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 </p>
 
 <div class="feature">
-<span class="category">(srfi 281 binary⟨n⟩)<br>procedure</span>
-<code class="signature">(<a id="bytevector-binaryn-set" href="#bytevector-binaryn-set">bytevector-binary⟨n⟩-set!</a>
+<span class="category">(srfi 281 ieee-binary⟨n⟩)<br>procedure</span>
+<code class="signature">(<a id="bytevector-ieee-binaryn-set" href="#bytevector-ieee-binaryn-set">bytevector-ieee-binary⟨n⟩-set!</a>
                          <var>bytevector</var>
                          <var>k</var>
                          <var>x</var>
@@ -994,12 +998,12 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 <p>
   Store the closest binary⟨n⟩ approximation of <var>x</var>
   into <var>bytevector</var>, starting at <var>k</var> with
-  endianness <var>endianness</var>.
+  <var>endianness</var>.
 </p>
 
 <div class="feature">
-<span class="category">(srfi 281 binary⟨n⟩)<br>procedure</span>
-<code class="signature">(<a id="bytevector-binaryn-native-ref" href="#bytevector-binaryn-native-ref">bytevector-binary⟨n⟩-native-ref</a>
+<span class="category">(srfi 281 ieee-binary⟨n⟩)<br>procedure</span>
+<code class="signature">(<a id="bytevector-ieee-binaryn-native-ref" href="#bytevector-ieee-binaryn-native-ref">bytevector-ieee-binary⟨n⟩-native-ref</a>
                          <var>bytevector</var>
                          <var>k</var>)</code><br>
 </div>
@@ -1016,8 +1020,8 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 </p>
 
 <div class="feature">
-<span class="category">(srfi 281 binary⟨n⟩)<br>procedure</span>
-<code class="signature">(<a id="bytevector-binaryn-native-set" href="#bytevector-binaryn-native-set">bytevector-binary⟨n⟩-native-set!</a>
+<span class="category">(srfi 281 ieee-binary⟨n⟩)<br>procedure</span>
+<code class="signature">(<a id="bytevector-ieee-binaryn-native-set" href="#bytevector-ieee-binaryn-native-set">bytevector-ieee-binary⟨n⟩-native-set!</a>
                          <var>bytevector</var>
                          <var>k</var>
                          <var>x</var>)</code><br>
@@ -1036,7 +1040,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 </p>
 
 <div class="feature">
-<span class="category">(srfi 281 binary32)<br>procedure</span>
+<span class="category">(srfi 281 ieee-binary32)<br>procedure</span>
 <code class="signature">(<a id="bytevector-ieee-single-native-set" href="#bytevector-ieee-single-native-set">bytevector-ieee-single-native-set!</a>
                          <var>bytevector</var>
                          <var>k</var>
@@ -1061,7 +1065,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 </p>
 
 <div class="feature">
-<span class="category">(srfi 281 binary64)<br>procedure</span>
+<span class="category">(srfi 281 ieee-binary64)<br>procedure</span>
 <code class="signature">(<a id="bytevector-ieee-double-native-set" href="#bytevector-ieee-double-native-set">bytevector-ieee-double-native-set!</a>
                          <var>bytevector</var>
                          <var>k</var>
@@ -1094,7 +1098,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 
 <p>
   Each decoding procedure takes an optional argument,
-  <var>error-handling-mode</var>. standard error handling modes are
+  <var>error-handling-mode</var>. The Standard error handling modes are
 </p>
 
 <dl>
@@ -1207,11 +1211,6 @@ the procedure attempts to decode invalid
 <h4 id="error-handling-mode-section"><a href="#error-handling-mode-section"
 ></a> Error-handling mode macro</h4>
 
-<p>
-  This library is optional because this syntactic form cannot be
-  implemented in <code>syntax-rules</code>.
-</p>
-
 <div class="feature">
 <span class="category">(srfi 281 error-handling-mode)<br>syntax</span>
 <code class="signature">(<a id="error-handling-mode" href="#error-handling-mode">error-handling-mode</a>
@@ -1230,7 +1229,13 @@ the procedure attempts to decode invalid
 <p>
   <span class="boxed-tag">Note</span>:
 Only the name of ⟨<var>symbol</var>⟩ is significant.
-</p></div>
+</p>
+<p>
+  This library is optional because this syntactic form cannot be
+  implemented in <code>syntax-rules</code>.
+</p>
+
+</div>
 
 <h4 id="decoding-procedures"><a href="#decoding-procedures"></a> Decoding procedures</h4>
 <div class="feature">
@@ -1240,9 +1245,8 @@ Only the name of ⟨<var>symbol</var>⟩ is significant.
                          [<var>start</var> [<var>end</var> [<var>error-handling-mode</var>]]])</code>
 </div>
 <p>
-  Decode the bytes of <var>bytevector</var> between <var>start</var> and
-  <var>end</var> into a newly allocated string, handling invalid data with
-  <var>error-handling-mode</var>.
+  Returns a string whose content is the decoded UTF-8 of
+  of <var>bytevector</var> between <var>start</var>.
 </p>
 
 <pre
@@ -1282,9 +1286,9 @@ Only the name of ⟨<var>symbol</var>⟩ is significant.
 </div>
 
 <p>
-Returns a newly allocated (unless empty) string whose character sequence
+Returns a string whose character sequence
 is encoded by the given <var>bytevector</var> with bytes between <var>start</var>
-and <var>end</var>. Errors are handled according to <var>error-handling-mode</var>.
+and <var>end</var>.
 The <var>bytevector</var> is decoded according to the appropriate
 encoding. Endianness is decided in the following way:
 </p>
@@ -1350,9 +1354,9 @@ BOM in the encoding is decoded as a regular character.
 </div>
 
 <p>
-  Returns a newly allocated (unless empty) bytevector that
+  Returns a bytevector that
   contains the UTF-8 encoding of the characters in <var>string</var>
-  between <var>start</var> to <var>end</var>.
+  between <var>start</var> and <var>end</var>.
 </p>
 
 <div class="feature">
@@ -1369,9 +1373,9 @@ BOM in the encoding is decoded as a regular character.
 </div>
 
 <p>
-  Returns a newly allocated (unless empty) bytevector that
+  Returns a bytevector that
   contains the appropriate encoding of the characters in <var>string</var>
-  between <var>start</var> to <var>end</var> in the given <var>endianness</var>.
+  between <var>start</var> and <var>end</var> in the given <var>endianness</var>.
   No byte-order mark is prepended to the bytevector.
 </p>
 
@@ -1418,10 +1422,6 @@ BOM in the encoding is decoded as a regular character.
 </div>
 <p>
   Condition object for conditions related to Unicode decoding.
-</p>
-
-<p>
-  Condition relating to a range in a string.
 </p>
 
 <div class="feature">
@@ -1645,37 +1645,37 @@ Library summaries</h2>
 <code><a href="#bytevector-n-set">bytevector-s64-native-set!</a></code><sup>6</sup>
 </p>
 
-<h3 id="srfi-281-binary16"><code>(srfi 281 binary16)</code></h3>
+<h3 id="srfi-281-ieee-binary16"><code>(srfi 281 ieee-binary16)</code></h3>
 <p class="never-break-inside">
 
-<code><a href="#bytevector-binaryn-ref">bytevector-binary16-ref</a></code>
-<code><a href="#bytevector-binaryn-native-ref">bytevector-binary16-native-ref</a></code>
-<code><a href="#bytevector-binaryn-set">bytevector-binary16-set!</a></code>
-<code><a href="#bytevector-binaryn-native-set">bytevector-binary16-native-set!</a></code>
+<code><a href="#bytevector-ieee-binaryn-ref">bytevector-ieee-binary16-ref</a></code>
+<code><a href="#bytevector-ieee-binaryn-native-ref">bytevector-ieee-binary16-native-ref</a></code>
+<code><a href="#bytevector-ieee-binaryn-set">bytevector-ieee-binary16-set!</a></code>
+<code><a href="#bytevector-ieee-binaryn-native-set">bytevector-ieee-binary16-native-set!</a></code>
 </p>
 
-<h3 id="srfi-281-binary32"><code>(srfi 281 binary32)</code></h3>
+<h3 id="srfi-281-ieee-binary32"><code>(srfi 281 ieee-binary32)</code></h3>
 <p class="never-break-inside">
 
-<code><a href="#bytevector-binaryn-ref">bytevector-binary32-ref</a></code><sup>6</sup>
+<code><a href="#bytevector-ieee-binaryn-ref">bytevector-ieee-binary32-ref</a></code><sup>6</sup>
 <code><a href="#bytevector-ieee-single-ref">bytevector-ieee-single-ref</a></code><sup>6</sup>
-<code><a href="#bytevector-binaryn-native-ref">bytevector-binary32-native-ref</a></code><sup>6</sup>
+<code><a href="#bytevector-ieee-binaryn-native-ref">bytevector-ieee-binary32-native-ref</a></code><sup>6</sup>
 <code><a href="#bytevector-ieee-single-native-ref">bytevector-ieee-single-native-ref</a></code><sup>6</sup>
-<code><a href="#bytevector-binaryn-set">bytevector-binary32-set!</a></code><sup>6</sup>
+<code><a href="#bytevector-ieee-binaryn-set">bytevector-ieee-binary32-set!</a></code><sup>6</sup>
 <code><a href="#bytevector-ieee-single-set">bytevector-ieee-single-set!</a></code><sup>6</sup>
-<code><a href="#bytevector-binaryn-native-set">bytevector-binary32-native-set!</a></code><sup>6</sup>
+<code><a href="#bytevector-ieee-binaryn-native-set">bytevector-ieee-binary32-native-set!</a></code><sup>6</sup>
 <code><a href="#bytevector-ieee-single-native-set">bytevector-ieee-single-native-set!</a></code><sup>6</sup>
 </p>
 
-<h3 id="srfi-281-binary64"><code>(srfi 281 binary64)</code></h3>
+<h3 id="srfi-281-ieee-binary64"><code>(srfi 281 ieee-binary64)</code></h3>
 <p class="never-break-inside">
-<code><a href="#bytevector-binaryn-ref">bytevector-binary64-ref</a></code><sup>6</sup>
+<code><a href="#bytevector-ieee-binaryn-ref">bytevector-ieee-binary64-ref</a></code><sup>6</sup>
 <code><a href="#bytevector-ieee-double-ref">bytevector-ieee-double-ref</a></code><sup>6</sup>
-<code><a href="#bytevector-binaryn-native-ref">bytevector-binary64-native-ref</a></code><sup>6</sup>
+<code><a href="#bytevector-ieee-binaryn-native-ref">bytevector-ieee-binary64-native-ref</a></code><sup>6</sup>
 <code><a href="#bytevector-ieee-double-native-ref">bytevector-ieee-double-native-ref</a></code><sup>6</sup>
-<code><a href="#bytevector-binaryn-set">bytevector-binary64-set!</a></code><sup>6</sup>
+<code><a href="#bytevector-ieee-binaryn-set">bytevector-ieee-binary64-set!</a></code><sup>6</sup>
 <code><a href="#bytevector-ieee-double-set">bytevector-ieee-double-set!</a></code><sup>6</sup>
-<code><a href="#bytevector-binaryn-native-set">bytevector-binary64-native-set!</a></code><sup>6</sup>
+<code><a href="#bytevector-ieee-binaryn-native-set">bytevector-ieee-binary64-native-set!</a></code><sup>6</sup>
 <code><a href="#bytevector-ieee-double-native-set">bytevector-ieee-double-native-set!</a></code><sup>6</sup>
 </p>
 

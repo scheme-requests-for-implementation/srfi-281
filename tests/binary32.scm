@@ -1,4 +1,4 @@
-(define (test-binary32)
+(define (test-ieee-binary32)
   (test-group "binary32-set! and binary32-ref"
     (letrec-syntax ((test-endian
                      (syntax-rules ()
@@ -8,7 +8,7 @@
                            (string-append name " set!")
                            expected
                            (let ((bv (make-bytevector 4)))
-                             (bytevector-binary32-set! bv
+                             (bytevector-ieee-binary32-set! bv
                                                        0
                                                        input
                                                        endianness)
@@ -16,7 +16,7 @@
                           (test-assert
                            (string-append name " ref")
                            (= input
-                              (bytevector-binary32-ref expected
+                              (bytevector-ieee-binary32-ref expected
                                                        0
                                                        endianness)))))))
                     (test
@@ -38,30 +38,30 @@
       (test "-inf.0" #u8(#xFF #x80 #x00 #x00) -inf.0))
     (test-assert "NaN round tripping"
                  (let ((bv (make-bytevector 4)))
-                   (bytevector-binary32-native-set! bv
+                   (bytevector-ieee-binary32-native-set! bv
                                                     0
                                                     +nan.0)
-                   (nan? (bytevector-binary32-native-ref bv 0))))))
+                   (nan? (bytevector-ieee-binary32-native-ref bv 0))))))
 
 ;;; Only test this when floats are binary32 or more precise
 
-(define (test-binary32-native)
+(define (test-ieee-binary32-native)
   (test-group "idempotency of binary32-native-set! and binary32-native-ref"
     (test-property
      (lambda (x)
        (let ((bv (make-bytevector 4))
              (bv2 (make-bytevector 4)))
-         (bytevector-binary32-native-set! bv 0 x)
-         (bytevector-binary32-native-set!
+         (bytevector-ieee-binary32-native-set! bv 0 x)
+         (bytevector-ieee-binary32-native-set!
           bv2
           0
-          (bytevector-binary32-native-ref bv 0))
+          (bytevector-ieee-binary32-native-ref bv 0))
          (equal? bv bv2)))
      (list (inexact-real-generator)))))
 
 ;;; Only test this when floats are binary32 or more precise
 
-(define (test-binary32-subnormals)
+(define (test-ieee-binary32-subnormals)
   (test-group "binary32 subnormals"
     (letrec-syntax ((test
                      (syntax-rules ()
@@ -69,7 +69,7 @@
                         (begin
                           (test-approximate
                            expected
-                           (bytevector-binary32-ref input 0 'big)
+                           (bytevector-ieee-binary32-ref input 0 'big)
                            0))))))
       (test 1.40129846432481707092e-45
             #u8(0 0 0 1))

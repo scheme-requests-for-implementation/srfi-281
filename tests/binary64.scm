@@ -1,4 +1,4 @@
-(define (test-binary64)
+(define (test-ieee-binary64)
   (test-group "binary64-set! and binary64-ref"
     (letrec-syntax ((test-endian
                      (syntax-rules ()
@@ -8,7 +8,7 @@
                            (string-append name " set!")
                            expected
                            (let ((bv (make-bytevector 8)))
-                             (bytevector-binary64-set! bv
+                             (bytevector-ieee-binary64-set! bv
                                                        0
                                                        input
                                                        endianness)
@@ -16,7 +16,7 @@
                           (test-assert
                            (string-append name " ref")
                            (= input
-                              (bytevector-binary64-ref expected
+                              (bytevector-ieee-binary64-ref expected
                                                        0
                                                        endianness)))))))
                     (test
@@ -38,26 +38,26 @@
       (test "-inf.0" #u8(#xFF #xF0 #x00 #x00 0 0 0 0) -inf.0))
     (test-assert "NaN round tripping"
                  (let ((bv (make-bytevector 8)))
-                   (bytevector-binary64-native-set! bv
+                   (bytevector-ieee-binary64-native-set! bv
                                                     0
                                                     +nan.0)
-                   (nan? (bytevector-binary64-native-ref bv 0))))))
+                   (nan? (bytevector-ieee-binary64-native-ref bv 0))))))
 
 ;;; Only test this when floats are binary32 or more precise
-(define (test-binary64-native)
+(define (test-ieee-binary64-native)
   (test-group "binary64-native-set! and binary64-native-ref are inverses"
     (test-property
      (lambda (x)
        (let ((bv (make-bytevector 8)))
-         (bytevector-binary64-native-set! bv 0 x)
+         (bytevector-ieee-binary64-native-set! bv 0 x)
          (cond
            ((nan? x)
-            (nan? (bytevector-binary64-native-ref bv 0)))
+            (nan? (bytevector-ieee-binary64-native-ref bv 0)))
            (else
-            (= x (bytevector-binary64-native-ref bv 0))))))
+            (= x (bytevector-ieee-binary64-native-ref bv 0))))))
      (list (inexact-real-generator)))))
 
-(define (test-binary64-subnormals)
+(define (test-ieee-binary64-subnormals)
   (test-group "binary64 subnormals"
     (letrec-syntax ((test
                      (syntax-rules ()
@@ -65,7 +65,7 @@
                         (begin
                           (test-approximate
                            expected
-                           (bytevector-binary64-ref input 0 'big)
+                           (bytevector-ieee-binary64-ref input 0 'big)
                            0))))))
       (test 4.94065645841246544177e-324
             #u8(0 0 0 0 0 0 0 1))
