@@ -492,7 +492,7 @@ Library summaries</a></li>
 
 <p>
   Fills the elements of <var>bytevector</var> between <var>start</var>
-  to <var>end</var> with the appropriate byte value of <var>b8</var>.
+  and <var>end</var> with the appropriate byte value of <var>b8</var>.
 </p>
 
 <pre
@@ -503,13 +503,6 @@ Library summaries</a></li>
 
 <h3 id="endianness-library"><a href="#endianness-library"></a> Endianness library</h3>
 
-<p>
-  The <code>endianness</code> macro is useful to check at expand-time that a given
-  endianness is allowed for a given implementation. If the user does not want to
-  rely on the existence of this library, then the user can replace
-  <code>(endianness ⟨symbol⟩)</code> with <code>(quote ⟨symbol⟩)</code>, and have
-  any errors get caught at runtime.
-</p>
 
 <div class="feature">
 <span class="category">(srfi 281 endianness)<br>syntax</span>
@@ -529,7 +522,17 @@ this form is expanded.
 <p>
   <span class="boxed-tag">Note</span>:
 Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
-</p></div>
+</p>
+</div>
+<div class="boxed">
+<p><span class="boxed-tag">Rationale</span>:
+  The <code>endianness</code> macro is useful to check at expand-time that a given
+  endianness is allowed for a given implementation. If the user does not want to
+  rely on the existence of this library, then the user can replace
+  <code>(endianness ⟨symbol⟩)</code> with <code>(quote ⟨symbol⟩)</code>, and have
+  any errors get caught at runtime.
+</p>
+</div>
 
 <h3 id="u8-library"><a href="#u8-library"></a> Unsigned 8-bit integer libraries</h3>
 
@@ -551,7 +554,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 
 <p>
   Returns a bytevector made up of
-  the bytes of <var>list</var> between <var>start</var> to <var>end</var>.
+  the bytes of <var>list</var> between <var>start</var> and <var>end</var>.
 </p>
 <pre><code class="example-code"
 >(u8-list->bytevector '(1 2 3 #xFE #xFF . 4) 3 5)</code> ⇒ <code>#u8(#xFE #xFF)</code></pre>
@@ -565,7 +568,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 
 <p>
   Returns a list made up of
-  the bytes of <var>bytevector</var> between <var>start</var> to <var>end</var>.
+  the bytes of <var>bytevector</var> between <var>start</var> and <var>end</var>.
 </p>
 <pre><code class="example-code"
 >(bytevector->u8-list #u8(1 2 3 #xFE #xFF 4 5 6) 3 5)</code> ⇒ <code>(#xFE #xFF)</code></pre>
@@ -995,7 +998,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 <p>
   Store the closest binary⟨n⟩ approximation of <var>x</var>
   into <var>bytevector</var>, starting at <var>k</var> with
-  endianness <var>endianness</var>.
+  <var>endianness</var>.
 </p>
 
 <div class="feature">
@@ -1208,11 +1211,6 @@ the procedure attempts to decode invalid
 <h4 id="error-handling-mode-section"><a href="#error-handling-mode-section"
 ></a> Error-handling mode macro</h4>
 
-<p>
-  This library is optional because this syntactic form cannot be
-  implemented in <code>syntax-rules</code>.
-</p>
-
 <div class="feature">
 <span class="category">(srfi 281 error-handling-mode)<br>syntax</span>
 <code class="signature">(<a id="error-handling-mode" href="#error-handling-mode">error-handling-mode</a>
@@ -1231,7 +1229,13 @@ the procedure attempts to decode invalid
 <p>
   <span class="boxed-tag">Note</span>:
 Only the name of ⟨<var>symbol</var>⟩ is significant.
-</p></div>
+</p>
+<p>
+  This library is optional because this syntactic form cannot be
+  implemented in <code>syntax-rules</code>.
+</p>
+
+</div>
 
 <h4 id="decoding-procedures"><a href="#decoding-procedures"></a> Decoding procedures</h4>
 <div class="feature">
@@ -1352,7 +1356,7 @@ BOM in the encoding is decoded as a regular character.
 <p>
   Returns a bytevector that
   contains the UTF-8 encoding of the characters in <var>string</var>
-  between <var>start</var> to <var>end</var>.
+  between <var>start</var> and <var>end</var>.
 </p>
 
 <div class="feature">
@@ -1371,7 +1375,7 @@ BOM in the encoding is decoded as a regular character.
 <p>
   Returns a bytevector that
   contains the appropriate encoding of the characters in <var>string</var>
-  between <var>start</var> to <var>end</var> in the given <var>endianness</var>.
+  between <var>start</var> and <var>end</var> in the given <var>endianness</var>.
   No byte-order mark is prepended to the bytevector.
 </p>
 
