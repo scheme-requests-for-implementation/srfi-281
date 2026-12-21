@@ -405,7 +405,7 @@ Library summaries</a></li>
 <p>
   The library <code>(srfi 281 base)</code> exports
   the <span class="report-name">R<sup>7</sup>RS</span> procedures
-  <code>bytevector?</code>, <code>bytevector</code>, <code>bytevector-length</code>, and
+  <code>bytevector?</code>, <code>bytevector-length</code>, and
   <code>bytevector-copy</code>.
 </p>
 
@@ -464,7 +464,7 @@ Library summaries</a></li>
 </div>
 
 <p>
-  Return a newly allocated bytevector made up of the arguments.
+  Return a bytevector made up of the arguments.
 </p>
 
 <div class="feature">
@@ -550,8 +550,8 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
    and <var>end</var> are not in [0, 255].</p>
 
 <p>
-  Copies the bytes of <var>list</var> between <var>start</var> to <var>end</var>
-  to a newly allocated bytevector.
+  Returns a bytevector made up of
+  the bytes of <var>list</var> between <var>start</var> to <var>end</var>.
 </p>
 <pre><code class="example-code"
 >(u8-list->bytevector '(1 2 3 #xFE #xFF . 4) 3 5)</code> ⇒ <code>#u8(#xFE #xFF)</code></pre>
@@ -564,8 +564,8 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 </div>
 
 <p>
-  Copies the bytes of <var>bytevector</var> between <var>start</var> to <var>end</var>
-  to a newly allocated list.
+  Returns a list made up of
+  the bytes of <var>bytevector</var> between <var>start</var> to <var>end</var>.
 </p>
 <pre><code class="example-code"
 >(bytevector->u8-list #u8(1 2 3 #xFE #xFF 4 5 6) 3 5)</code> ⇒ <code>(#xFE #xFF)</code></pre>
@@ -715,7 +715,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 </p>
 
 <p>
-  Return a newly allocated list of the unsigned/signed integers
+  Return a list of the unsigned/signed integers
   of size <var>size</var> encoded with <var>endianness</var> from
   <var>bytevector</var> between <var>start</var> and <var>end</var>.
 </p>
@@ -735,7 +735,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 </p>
 
 <p>
-  Return a newly allocated bytevector comprising the elements
+  Return a bytevector comprising the elements
   of <var>list</var> between <var>start</var> and <var>end</var>
   encoded with endianness <var>endianness</var> with size
   <var>size</var>.
@@ -756,7 +756,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 </p>
 
 <p>
-  Return a newly allocated bytevector comprising the elements
+  Return a bytevector comprising the elements
   of <var>list</var> between <var>start</var> and <var>end</var>
   encoded with endianness <var>endianness</var> with size
   <var>size</var>.
@@ -1095,7 +1095,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 
 <p>
   Each decoding procedure takes an optional argument,
-  <var>error-handling-mode</var>. standard error handling modes are
+  <var>error-handling-mode</var>. The Standard error handling modes are
 </p>
 
 <dl>
@@ -1241,9 +1241,8 @@ Only the name of ⟨<var>symbol</var>⟩ is significant.
                          [<var>start</var> [<var>end</var> [<var>error-handling-mode</var>]]])</code>
 </div>
 <p>
-  Decode the bytes of <var>bytevector</var> between <var>start</var> and
-  <var>end</var> into a newly allocated string, handling invalid data with
-  <var>error-handling-mode</var>.
+  Returns a string whose content is the decoded UTF-8 of
+  of <var>bytevector</var> between <var>start</var>.
 </p>
 
 <pre
@@ -1283,9 +1282,9 @@ Only the name of ⟨<var>symbol</var>⟩ is significant.
 </div>
 
 <p>
-Returns a newly allocated (unless empty) string whose character sequence
+Returns a string whose character sequence
 is encoded by the given <var>bytevector</var> with bytes between <var>start</var>
-and <var>end</var>. Errors are handled according to <var>error-handling-mode</var>.
+and <var>end</var>.
 The <var>bytevector</var> is decoded according to the appropriate
 encoding. Endianness is decided in the following way:
 </p>
@@ -1351,7 +1350,7 @@ BOM in the encoding is decoded as a regular character.
 </div>
 
 <p>
-  Returns a newly allocated (unless empty) bytevector that
+  Returns a bytevector that
   contains the UTF-8 encoding of the characters in <var>string</var>
   between <var>start</var> to <var>end</var>.
 </p>
@@ -1370,7 +1369,7 @@ BOM in the encoding is decoded as a regular character.
 </div>
 
 <p>
-  Returns a newly allocated (unless empty) bytevector that
+  Returns a bytevector that
   contains the appropriate encoding of the characters in <var>string</var>
   between <var>start</var> to <var>end</var> in the given <var>endianness</var>.
   No byte-order mark is prepended to the bytevector.
