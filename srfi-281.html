@@ -378,8 +378,8 @@ Library summaries</a></li>
   etc. are only exported if the implementation supports exact integer objects
   in the appropriate range. The library <code>(srfi 281 int)</code> is only exported
   if the implementation supports exact integer objects of arbitrary size.
-  The <code>(srfi 281 binary16)</code>, <code>(srfi 281 binary32)</code>,
-   and <code>(srfi 281 binary64)</code> libraries
+  The <code>(srfi 281 ieee-binary16)</code>, <code>(srfi 281 ieee-binary32)</code>,
+   and <code>(srfi 281 ieee-binary64)</code> libraries
   are only exported if the implementation supports inexact real numbers.
   The <code>(srfi 281 unicode)</code> is only exported if the implementation
   supports all of the Unicode scalar values as characters.
@@ -960,8 +960,8 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 </p>
 
 <div class="feature">
-<span class="category">(srfi 281 binary⟨n⟩)<br>procedure</span>
-<code class="signature">(<a id="bytevector-binaryn-ref" href="#bytevector-binaryn-ref">bytevector-binary⟨n⟩-ref</a>
+<span class="category">(srfi 281 ieee-binary⟨n⟩)<br>procedure</span>
+<code class="signature">(<a id="bytevector-ieee-binaryn-ref" href="#bytevector-ieee-binaryn-ref">bytevector-ieee-binary⟨n⟩-ref</a>
                          <var>bytevector</var>
                          <var>k</var>
                          <var>endianness</var>)</code><br>
@@ -979,8 +979,8 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 </p>
 
 <div class="feature">
-<span class="category">(srfi 281 binary⟨n⟩)<br>procedure</span>
-<code class="signature">(<a id="bytevector-binaryn-set" href="#bytevector-binaryn-set">bytevector-binary⟨n⟩-set!</a>
+<span class="category">(srfi 281 ieee-binary⟨n⟩)<br>procedure</span>
+<code class="signature">(<a id="bytevector-ieee-binaryn-set" href="#bytevector-ieee-binaryn-set">bytevector-ieee-binary⟨n⟩-set!</a>
                          <var>bytevector</var>
                          <var>k</var>
                          <var>x</var>
@@ -999,8 +999,8 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 </p>
 
 <div class="feature">
-<span class="category">(srfi 281 binary⟨n⟩)<br>procedure</span>
-<code class="signature">(<a id="bytevector-binaryn-native-ref" href="#bytevector-binaryn-native-ref">bytevector-binary⟨n⟩-native-ref</a>
+<span class="category">(srfi 281 ieee-binary⟨n⟩)<br>procedure</span>
+<code class="signature">(<a id="bytevector-ieee-binaryn-native-ref" href="#bytevector-ieee-binaryn-native-ref">bytevector-ieee-binary⟨n⟩-native-ref</a>
                          <var>bytevector</var>
                          <var>k</var>)</code><br>
 </div>
@@ -1017,8 +1017,8 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 </p>
 
 <div class="feature">
-<span class="category">(srfi 281 binary⟨n⟩)<br>procedure</span>
-<code class="signature">(<a id="bytevector-binaryn-native-set" href="#bytevector-binaryn-native-set">bytevector-binary⟨n⟩-native-set!</a>
+<span class="category">(srfi 281 ieee-binary⟨n⟩)<br>procedure</span>
+<code class="signature">(<a id="bytevector-ieee-binaryn-native-set" href="#bytevector-ieee-binaryn-native-set">bytevector-ieee-binary⟨n⟩-native-set!</a>
                          <var>bytevector</var>
                          <var>k</var>
                          <var>x</var>)</code><br>
@@ -1037,7 +1037,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 </p>
 
 <div class="feature">
-<span class="category">(srfi 281 binary32)<br>procedure</span>
+<span class="category">(srfi 281 ieee-binary32)<br>procedure</span>
 <code class="signature">(<a id="bytevector-ieee-single-native-set" href="#bytevector-ieee-single-native-set">bytevector-ieee-single-native-set!</a>
                          <var>bytevector</var>
                          <var>k</var>
@@ -1062,7 +1062,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 </p>
 
 <div class="feature">
-<span class="category">(srfi 281 binary64)<br>procedure</span>
+<span class="category">(srfi 281 ieee-binary64)<br>procedure</span>
 <code class="signature">(<a id="bytevector-ieee-double-native-set" href="#bytevector-ieee-double-native-set">bytevector-ieee-double-native-set!</a>
                          <var>bytevector</var>
                          <var>k</var>
@@ -1646,37 +1646,37 @@ Library summaries</h2>
 <code><a href="#bytevector-n-set">bytevector-s64-native-set!</a></code><sup>6</sup>
 </p>
 
-<h3 id="srfi-281-binary16"><code>(srfi 281 binary16)</code></h3>
+<h3 id="srfi-281-ieee-binary16"><code>(srfi 281 ieee-binary16)</code></h3>
 <p class="never-break-inside">
 
-<code><a href="#bytevector-binaryn-ref">bytevector-binary16-ref</a></code>
-<code><a href="#bytevector-binaryn-native-ref">bytevector-binary16-native-ref</a></code>
-<code><a href="#bytevector-binaryn-set">bytevector-binary16-set!</a></code>
-<code><a href="#bytevector-binaryn-native-set">bytevector-binary16-native-set!</a></code>
+<code><a href="#bytevector-ieee-binaryn-ref">bytevector-ieee-binary16-ref</a></code>
+<code><a href="#bytevector-ieee-binaryn-native-ref">bytevector-ieee-binary16-native-ref</a></code>
+<code><a href="#bytevector-ieee-binaryn-set">bytevector-ieee-binary16-set!</a></code>
+<code><a href="#bytevector-ieee-binaryn-native-set">bytevector-ieee-binary16-native-set!</a></code>
 </p>
 
-<h3 id="srfi-281-binary32"><code>(srfi 281 binary32)</code></h3>
+<h3 id="srfi-281-ieee-binary32"><code>(srfi 281 ieee-binary32)</code></h3>
 <p class="never-break-inside">
 
-<code><a href="#bytevector-binaryn-ref">bytevector-binary32-ref</a></code><sup>6</sup>
+<code><a href="#bytevector-ieee-binaryn-ref">bytevector-ieee-binary32-ref</a></code><sup>6</sup>
 <code><a href="#bytevector-ieee-single-ref">bytevector-ieee-single-ref</a></code><sup>6</sup>
-<code><a href="#bytevector-binaryn-native-ref">bytevector-binary32-native-ref</a></code><sup>6</sup>
+<code><a href="#bytevector-ieee-binaryn-native-ref">bytevector-ieee-binary32-native-ref</a></code><sup>6</sup>
 <code><a href="#bytevector-ieee-single-native-ref">bytevector-ieee-single-native-ref</a></code><sup>6</sup>
-<code><a href="#bytevector-binaryn-set">bytevector-binary32-set!</a></code><sup>6</sup>
+<code><a href="#bytevector-ieee-binaryn-set">bytevector-ieee-binary32-set!</a></code><sup>6</sup>
 <code><a href="#bytevector-ieee-single-set">bytevector-ieee-single-set!</a></code><sup>6</sup>
-<code><a href="#bytevector-binaryn-native-set">bytevector-binary32-native-set!</a></code><sup>6</sup>
+<code><a href="#bytevector-ieee-binaryn-native-set">bytevector-ieee-binary32-native-set!</a></code><sup>6</sup>
 <code><a href="#bytevector-ieee-single-native-set">bytevector-ieee-single-native-set!</a></code><sup>6</sup>
 </p>
 
-<h3 id="srfi-281-binary64"><code>(srfi 281 binary64)</code></h3>
+<h3 id="srfi-281-ieee-binary64"><code>(srfi 281 ieee-binary64)</code></h3>
 <p class="never-break-inside">
-<code><a href="#bytevector-binaryn-ref">bytevector-binary64-ref</a></code><sup>6</sup>
+<code><a href="#bytevector-ieee-binaryn-ref">bytevector-ieee-binary64-ref</a></code><sup>6</sup>
 <code><a href="#bytevector-ieee-double-ref">bytevector-ieee-double-ref</a></code><sup>6</sup>
-<code><a href="#bytevector-binaryn-native-ref">bytevector-binary64-native-ref</a></code><sup>6</sup>
+<code><a href="#bytevector-ieee-binaryn-native-ref">bytevector-ieee-binary64-native-ref</a></code><sup>6</sup>
 <code><a href="#bytevector-ieee-double-native-ref">bytevector-ieee-double-native-ref</a></code><sup>6</sup>
-<code><a href="#bytevector-binaryn-set">bytevector-binary64-set!</a></code><sup>6</sup>
+<code><a href="#bytevector-ieee-binaryn-set">bytevector-ieee-binary64-set!</a></code><sup>6</sup>
 <code><a href="#bytevector-ieee-double-set">bytevector-ieee-double-set!</a></code><sup>6</sup>
-<code><a href="#bytevector-binaryn-native-set">bytevector-binary64-native-set!</a></code><sup>6</sup>
+<code><a href="#bytevector-ieee-binaryn-native-set">bytevector-ieee-binary64-native-set!</a></code><sup>6</sup>
 <code><a href="#bytevector-ieee-double-native-set">bytevector-ieee-double-native-set!</a></code><sup>6</sup>
 </p>
 
