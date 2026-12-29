@@ -67,34 +67,34 @@
     (else))
   (cond-expand
     ((or gauche chicken tr7 chibi (library (rnrs bytevectors)))
-     (import (srfi 281 binary16))
-     (export bytevector-binary16-set!
-             bytevector-binary16-ref
-             bytevector-binary16-native-set!
-             bytevector-binary16-native-ref))
+     (import (srfi 281 ieee-binary16))
+     (export bytevector-ieee-binary16-set!
+             bytevector-ieee-binary16-ref
+             bytevector-ieee-binary16-native-set!
+             bytevector-ieee-binary16-native-ref))
     (else))
   (cond-expand
     ((or gauche chicken tr7 chibi (library (rnrs bytevectors)))
-     (import (srfi 281 binary32))
-     (export bytevector-binary32-set!
+     (import (srfi 281 ieee-binary32))
+     (export bytevector-ieee-binary32-set!
              bytevector-ieee-single-set!
-             bytevector-binary32-ref
+             bytevector-ieee-binary32-ref
              bytevector-ieee-single-ref
-             bytevector-binary32-native-set!
+             bytevector-ieee-binary32-native-set!
              bytevector-ieee-single-native-set!
-             bytevector-binary32-native-ref
+             bytevector-ieee-binary32-native-ref
              bytevector-ieee-single-native-ref))
     (else))
   (cond-expand
     ((or gauche chicken tr7 chibi (library (rnrs bytevectors)))
-     (import (srfi 281 binary64))
-     (export bytevector-binary64-set!
+     (import (srfi 281 ieee-binary64))
+     (export bytevector-ieee-binary64-set!
              bytevector-ieee-single-set!
-             bytevector-binary64-ref
+             bytevector-ieee-binary64-ref
              bytevector-ieee-single-ref
-             bytevector-binary64-native-set!
+             bytevector-ieee-binary64-native-set!
              bytevector-ieee-single-native-set!
-             bytevector-binary64-native-ref
+             bytevector-ieee-binary64-native-ref
              bytevector-ieee-single-native-ref))
     (else))
   (cond-expand

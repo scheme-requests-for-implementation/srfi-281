@@ -42,10 +42,10 @@
        (bytevector-u8-set! bv (+ k 1) (bytevector-u8-ref scratch 0))
        (bytevector-u8-set! bv k (bytevector-u8-ref scratch 1))))))
 
-(define (bytevector-binary16-native-set! bv k x)
-  (bytevector-binary16-set! bv k x (native-endianness)))
+(define (bytevector-ieee-binary16-native-set! bv k x)
+  (bytevector-ieee-binary16-set! bv k x (native-endianness)))
 
-(define (bytevector-binary16-set! bv k x endianness)
+(define (bytevector-ieee-binary16-set! bv k x endianness)
   (unless (bytevector? bv)
     (error "not a bytevector" bv))
   (unless (exact-integer? k)
@@ -86,10 +86,10 @@
     ((little) (values (bytevector-u8-ref bv (+ k 1))
                       (bytevector-u8-ref bv k)))))
 
-(define (bytevector-binary16-native-ref bv k)
-  (bytevector-binary16-ref bv k (native-endianness)))
+(define (bytevector-ieee-binary16-native-ref bv k)
+  (bytevector-ieee-binary16-ref bv k (native-endianness)))
 
-(define (bytevector-binary16-ref bv k endianness)
+(define (bytevector-ieee-binary16-ref bv k endianness)
   (unless (bytevector? bv)
     (error "not a bytevector" bv))
   (unless (exact-integer? k)
